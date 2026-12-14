@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Camera body (#F4F5F7) with evenOdd cutouts for dark outer lens ring and sensor dot -->
+    <path
+        android:fillColor="#F4F5F7"
+        android:fillType="evenOdd"
+        android:pathData="
+            M31.6,40.4 L41.2,40.4 L44.4,34.8 L63.6,34.8 L66.8,40.4 L76.4,40.4
+            A4,4 0 0,1 80.4,44.4 L80.4,70.8 A4,4 0 0,1 76.4,74.8
+            L31.6,74.8 A4,4 0 0,1 27.6,70.8 L27.6,44.4 A4,4 0 0,1 31.6,40.4 Z
+            M54,43.6 A13.6,13.6 0 1,0 54,70.8 A13.6,13.6 0 1,0 54,43.6 Z
+            M54,47.6 A9.6,9.6 0 1,0 54,66.8 A9.6,9.6 0 1,0 54,47.6 Z
+            M72.4,43.6 A2.4,2.4 0 1,0 72.4,48.4 A2.4,2.4 0 1,0 72.4,43.6 Z
+        " />
+    <!-- Subtle inner specular glint matching AppIcon glass lens -->
+    <path
+        android:fillColor="#E2E5EB"
+        android:pathData="M54,47.6 A9.6,9.6 0 1,0 54,66.8 A9.6,9.6 0 1,0 54,47.6 Z" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M50.4,50.8 A2.8,2.8 0 1,0 50.4,56.4 A2.8,2.8 0 1,0 50.4,50.8 Z" />
+</vector>
