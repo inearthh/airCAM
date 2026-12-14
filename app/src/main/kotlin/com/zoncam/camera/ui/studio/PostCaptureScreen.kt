@@ -27,7 +27,6 @@ import androidx.compose.material.icons.rounded.Compress
 import androidx.compose.material.icons.rounded.Crop
 import androidx.compose.material.icons.rounded.Download
 import androidx.compose.material.icons.rounded.IosShare
-import androidx.compose.material.icons.rounded.Language
 import androidx.compose.material.icons.rounded.Restore
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
@@ -74,8 +73,7 @@ fun PostCaptureScreen(
     uiState: PhotoSessionUiState,
     onRetake: () -> Unit,
     onOpenCrop: () -> Unit,
-    onOpenZonWeb: () -> Unit,
-    onOpenOfflineCompress: () -> Unit,
+    onOpenCompress: () -> Unit,
     onSaveOriginal: () -> Unit,
     onResetToOriginal: () -> Unit,
     onDismissStatus: () -> Unit,
@@ -300,9 +298,9 @@ fun PostCaptureScreen(
                     Row(
                         modifier = Modifier
                             .weight(1f)
-                            .height(52.dp)
+                            .height(56.dp)
                             .alpha(if (buttonsEnabled) 1f else 0.55f)
-                            .chipLiquidGlass(RoundedCornerShape(26.dp))
+                            .chipLiquidGlass(RoundedCornerShape(28.dp))
                             .clickable(enabled = buttonsEnabled, onClick = onOpenCrop),
                         horizontalArrangement = Arrangement.Center,
                         verticalAlignment = Alignment.CenterVertically,
@@ -325,61 +323,25 @@ fun PostCaptureScreen(
                     Row(
                         modifier = Modifier
                             .weight(1f)
-                            .height(52.dp)
+                            .height(56.dp)
                             .alpha(if (buttonsEnabled) 1f else 0.55f)
-                            .chipLiquidGlass(RoundedCornerShape(26.dp))
-                            .clickable(enabled = buttonsEnabled, onClick = onOpenOfflineCompress),
+                            .redLiquidGlass(RoundedCornerShape(28.dp))
+                            .clickable(enabled = buttonsEnabled, onClick = onOpenCompress),
                         horizontalArrangement = Arrangement.Center,
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
                         Icon(
                             imageVector = Icons.Rounded.Compress,
                             contentDescription = null,
-                            tint = AirTextPrimary,
+                            tint = Color.White,
                             modifier = Modifier.size(20.dp),
                         )
                         Spacer(Modifier.width(8.dp))
                         Text(
-                            text = "Quick compress",
-                            color = AirTextPrimary,
-                            fontSize = 15.sp,
-                            fontWeight = FontWeight.SemiBold,
-                        )
-                    }
-                }
-
-                Spacer(Modifier.height(12.dp))
-
-                Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .height(68.dp)
-                        .alpha(if (buttonsEnabled) 1f else 0.55f)
-                        .redLiquidGlass(RoundedCornerShape(34.dp), elevation = 12.dp)
-                        .clickable(enabled = buttonsEnabled, onClick = onOpenZonWeb)
-                        .padding(horizontal = 20.dp),
-                    horizontalArrangement = Arrangement.Center,
-                    verticalAlignment = Alignment.CenterVertically,
-                ) {
-                    Icon(
-                        imageVector = Icons.Rounded.Language,
-                        contentDescription = null,
-                        tint = Color.White,
-                        modifier = Modifier.size(24.dp),
-                    )
-                    Spacer(Modifier.width(12.dp))
-                    Column {
-                        Text(
-                            text = "Open in 11zon Image Compressor",
+                            text = "Compress",
                             color = Color.White,
-                            fontSize = 16.sp,
+                            fontSize = 15.sp,
                             fontWeight = FontWeight.Bold,
-                        )
-                        Text(
-                            text = "imagecompressor.11zon.com · auto-loads photo",
-                            color = Color.White.copy(alpha = 0.88f),
-                            fontSize = 12.sp,
-                            fontWeight = FontWeight.Medium,
                         )
                     }
                 }

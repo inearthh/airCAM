@@ -7,7 +7,6 @@ import kotlin.math.min
 import kotlin.math.roundToInt
 
 const val MIN_CROP_FRACTION = 0.08f
-const val ZON_WEB_URL = "https://imagecompressor.11zon.com/en/image-compressor/"
 
 enum class CropAspectRatio(val label: String, val ratio: Float?) {
     FREE("Free", null),
@@ -71,7 +70,7 @@ enum class OutputFormat(
 
 data class CompressionConfig(
     val mode: CompressMode = CompressMode.SLIDER,
-    val compressionLevelPercent: Int = 60, // 11zon default: 60%, higher = smaller file
+    val compressionLevelPercent: Int = 60, // Default: 60%, higher = smaller file
     val targetSizeKb: Int = 100,
     val format: OutputFormat = OutputFormat.JPEG,
     val maxDimensionPx: Int? = null,
@@ -292,7 +291,7 @@ fun updateCropRectByHandle(
 }
 
 /**
- * Maps 11zon's Compression Level (1%..100%, where higher % compresses more)
+ * Maps compression level (1%..100%, where higher % compresses more)
  * to Android JPEG/WebP encode quality (8..98).
  */
 fun sliderLevelToQuality(compressionPercent: Int): Int {

@@ -30,7 +30,6 @@ import androidx.compose.material.icons.rounded.CheckCircle
 import androidx.compose.material.icons.rounded.Crop
 import androidx.compose.material.icons.rounded.Download
 import androidx.compose.material.icons.rounded.IosShare
-import androidx.compose.material.icons.rounded.Language
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.OutlinedTextField
@@ -107,7 +106,6 @@ fun NativeCompressScreen(
     statusMessage: String?,
     onBack: () -> Unit,
     onOpenCrop: () -> Unit,
-    onOpenZonWeb: () -> Unit,
     onRunCompression: suspend (CompressionConfig) -> Result<CompressionResult>,
     onSaveCompressed: (CompressionResult) -> Unit,
 ) {
@@ -207,14 +205,6 @@ fun NativeCompressScreen(
                     Icon(
                         imageVector = Icons.Rounded.Crop,
                         contentDescription = "Crop",
-                        tint = AirTextPrimary,
-                        modifier = Modifier.size(21.dp),
-                    )
-                }
-                GlassIconCircle(onClick = onOpenZonWeb) {
-                    Icon(
-                        imageVector = Icons.Rounded.Language,
-                        contentDescription = "Open web compressor",
                         tint = AirTextPrimary,
                         modifier = Modifier.size(21.dp),
                     )

@@ -931,7 +931,7 @@ private fun PermissionPlaceholder(
         )
         Spacer(Modifier.height(10.dp))
         Text(
-            text = "Allow airCAM to capture high-resolution photos, then crop and compress them with 11zon.",
+            text = "Allow airCAM to capture high-resolution photos, then crop and compress them.",
             color = AirTextSecondary,
             fontSize = 14.sp,
             textAlign = TextAlign.Center,

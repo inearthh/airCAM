@@ -13,7 +13,6 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import java.io.File
 import java.io.FileInputStream
-import java.io.FileOutputStream
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
@@ -99,78 +98,6 @@ object GallerySaver {
                 displayName = displayName,
                 locationLabel = "Pictures/airCAM/$displayName",
                 sizeBytes = target.length(),
-            )
-        }
-    }
-
-    suspend fun saveBytesToMediaOrDownloads(
-        context: Context,
-        bytes: ByteArray,
-        fileName: String,
-        mimeType: String,
-    ): SavedMediaResult = withContext(Dispatchers.IO) {
-        val isImage = mimeType.startsWith("image/", ignoreCase = true) ||
-            fileName.endsWith(".jpg", true) ||
-            fileName.endsWith(".jpeg", true) ||
-            fileName.endsWith(".png", true) ||
-            fileName.endsWith(".webp", true)
-
-        if (isImage) {
-            val temp = ImageProcessor.createWorkingFile(context, "zon_dl", fileName.substringAfterLast('.', "jpg"))
-            try {
-                FileOutputStream(temp).use { it.write(bytes) }
-                val effectiveMime = when {
-                    mimeType.startsWith("image/") -> mimeType
-                    fileName.endsWith(".png", true) -> "image/png"
-                    fileName.endsWith(".webp", true) -> "image/webp"
-                    else -> "image/jpeg"
-                }
-                return@withContext saveImageToGallery(context, temp, fileName, effectiveMime)
-            } finally {
-                temp.delete()
-            }
-        }
-
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-            val values = ContentValues().apply {
-                put(MediaStore.Downloads.DISPLAY_NAME, fileName)
-                put(MediaStore.Downloads.MIME_TYPE, mimeType)
-                put(MediaStore.Downloads.RELATIVE_PATH, "${Environment.DIRECTORY_DOWNLOADS}/airCAM")
-                put(MediaStore.Downloads.IS_PENDING, 1)
-            }
-            val resolver = context.contentResolver
-            val uri = resolver.insert(MediaStore.Downloads.EXTERNAL_CONTENT_URI, values)
-                ?: error("Failed to create MediaStore download entry")
-            try {
-                resolver.openOutputStream(uri)?.use { out ->
-                    out.write(bytes)
-                } ?: error("Failed to write download stream")
-                values.clear()
-                values.put(MediaStore.Downloads.IS_PENDING, 0)
-                resolver.update(uri, values, null, null)
-                SavedMediaResult(
-                    uri = uri,
-                    displayName = fileName,
-                    locationLabel = "Downloads/airCAM/$fileName",
-                    sizeBytes = bytes.size.toLong(),
-                )
-            } catch (t: Throwable) {
-                resolver.delete(uri, null, null)
-                throw t
-            }
-        } else {
-            @Suppress("DEPRECATION")
-            val dir = File(
-                Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS),
-                "airCAM",
-            ).apply { mkdirs() }
-            val target = File(dir, fileName)
-            FileOutputStream(target).use { it.write(bytes) }
-            SavedMediaResult(
-                uri = Uri.fromFile(target),
-                displayName = fileName,
-                locationLabel = "Downloads/airCAM/$fileName",
-                sizeBytes = bytes.size.toLong(),
             )
         }
     }

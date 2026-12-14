@@ -42,7 +42,7 @@ object ImageProcessor {
 
     /**
      * Reads EXIF orientation of [rawFile] and bakes orientation directly into pixel data
-     * if needed, so CameraX captures, Crop canvas, and 11zon WebView agree 100% on orientation.
+     * if needed, so CameraX captures and Crop canvas agree 100% on orientation.
      */
     suspend fun normalizeCapturedPhoto(rawFile: File, destFile: File): ImageInfo =
         withContext(Dispatchers.IO) {

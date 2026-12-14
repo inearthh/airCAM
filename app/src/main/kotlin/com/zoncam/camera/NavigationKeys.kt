@@ -10,5 +10,3 @@ import kotlinx.serialization.Serializable
 @Serializable data object CropRoute : NavKey
 
 @Serializable data object CompressRoute : NavKey
-
-@Serializable data object ZonWebRoute : NavKey

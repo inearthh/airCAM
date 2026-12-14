@@ -176,7 +176,7 @@ class PhotoSessionViewModel : ViewModel() {
         viewModelScope.launch {
             _uiState.update { it.copy(isBusy = true, errorMessage = null) }
             runCatching {
-                val name = GallerySaver.generateTimestampName("airCAM_11zon", result.format.extension)
+                val name = GallerySaver.generateTimestampName("airCAM_Compressed", result.format.extension)
                 GallerySaver.saveImageToGallery(
                     context = context,
                     sourceFile = result.outputFile,
@@ -200,16 +200,6 @@ class PhotoSessionViewModel : ViewModel() {
                     )
                 }
             }
-        }
-    }
-
-    fun recordWebSavedMedia(saved: SavedMediaResult) {
-        _uiState.update {
-            it.copy(
-                lastSavedMedia = saved,
-                statusMessage = "11zon saved ${saved.locationLabel}",
-                errorMessage = null,
-            )
         }
     }
 

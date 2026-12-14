@@ -1,9 +1,3 @@
-# Keep WebView JavaScript bridge methods
--keepclassmembers class com.zoncam.camera.ui.compress.ZonAndroidBridge {
-    @android.webkit.JavascriptInterface <methods>;
-}
--keepattributes JavascriptInterface
-
 # Keep Navigation3 @Serializable routes
 -keepattributes *Annotation*, InnerClasses
 -dontnote kotlinx.serialization.AnnotationsKt

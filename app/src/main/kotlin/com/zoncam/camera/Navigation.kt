@@ -10,7 +10,6 @@ import androidx.navigation3.runtime.rememberNavBackStack
 import androidx.navigation3.ui.NavDisplay
 import com.zoncam.camera.ui.camera.CameraScreen
 import com.zoncam.camera.ui.compress.NativeCompressScreen
-import com.zoncam.camera.ui.compress.ZonWebScreen
 import com.zoncam.camera.ui.crop.CropScreen
 import com.zoncam.camera.ui.studio.PostCaptureScreen
 
@@ -66,8 +65,7 @@ fun MainNavigation(
                     uiState = uiState,
                     onRetake = ::returnToCamera,
                     onOpenCrop = { backStack.add(CropRoute) },
-                    onOpenZonWeb = { backStack.add(ZonWebRoute) },
-                    onOpenOfflineCompress = { backStack.add(CompressRoute) },
+                    onOpenCompress = { backStack.add(CompressRoute) },
                     onSaveOriginal = { sessionViewModel.saveWorkingPhotoToGallery(context) },
                     onResetToOriginal = sessionViewModel::resetToOriginal,
                     onDismissStatus = sessionViewModel::clearMessages,
@@ -107,31 +105,12 @@ fun MainNavigation(
                             backStack.removeLastOrNull()
                             backStack.add(CropRoute)
                         },
-                        onOpenZonWeb = {
-                            backStack.removeLastOrNull()
-                            backStack.add(ZonWebRoute)
-                        },
                         onRunCompression = { config ->
                             sessionViewModel.runCompression(context, config)
                         },
                         onSaveCompressed = { res ->
                             sessionViewModel.saveCompressedResult(context, res)
                         },
-                    )
-                }
-            }
-
-            entry<ZonWebRoute> {
-                val photo = uiState.workingPhoto
-                if (photo != null) {
-                    ZonWebScreen(
-                        photo = photo,
-                        onBack = { backStack.removeLastOrNull() },
-                        onOpenOfflineCompress = {
-                            backStack.removeLastOrNull()
-                            backStack.add(CompressRoute)
-                        },
-                        onMediaSaved = sessionViewModel::recordWebSavedMedia,
                     )
                 }
             }
